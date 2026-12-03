@@ -1,0 +1,8 @@
+VCC  -> 3.3V-OUT
+GND  -> GND
+DIN  -> D10 (GPIO18)
+CLK  -> D8  (GPIO19)
+CS   -> D3  (GPIO21)
+DC   -> D4  (GPIO22)
+RST  -> D5  (GPIO23)
+BUSY -> D6  (GPIO16)

@@ -17,6 +17,7 @@ esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c6"] }
 critical-section = "1.2.0"
 esp-println = { version = "0.18.0", features = ["esp32c6", "log-04"] }
 log = "0.4.35"
+embedded-hal-bus = "0.3.0"
 
 
 # For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
