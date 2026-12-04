@@ -23,7 +23,7 @@ use esp_hal::{
 use weather::display::Display;
 
 use esp_println::logger::init_logger_from_env;
-use log::{info, trace};
+use log::{error, info, trace};
 
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {
@@ -76,6 +76,21 @@ fn main() -> ! {
     let mut led = Output::new(peripherals.GPIO15, Level::Low, OutputConfig::default());
 
     let delay = Delay::new();
+
+    let mut display = Display::new(dc, rst, busy, delay, display_spi);
+
+    if let Err(e) = display.init(){
+        error!("display.init failed: {:?}", e);
+    }
+
+    if let Err(e) = display.fill(0x00){
+        error!("display.fill failed: {:?}", e);
+    }
+
+    info!("display filled");
+
+    
+
     info!("Interval {BLINK_INTERVAL_MS} ms, PIN: {led_number}");
     loop {
         led.toggle();

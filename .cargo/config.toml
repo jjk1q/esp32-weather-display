@@ -17,4 +17,4 @@ target = "riscv32imac-unknown-none-elf"
 build-std = ["core"]
 
 [env]
-ESP_LOG = "info,weather=trace"
+ESP_LOG = "info,weather=error"
