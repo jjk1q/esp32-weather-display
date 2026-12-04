@@ -10,19 +10,19 @@
 use embedded_hal_bus::spi::ExclusiveDevice;
 use esp_hal::clock::CpuClock;
 use esp_hal::delay::Delay;
+use esp_hal::gpio::{Input, InputConfig, Pin};
 use esp_hal::main;
 use esp_hal::time::Rate;
 use esp_hal::{
-    gpio::{ Level, Output, OutputConfig},
+    gpio::{Level, Output, OutputConfig},
     spi::{
         Mode,
         master::{Config, Spi},
     },
 };
+use weather::display::Display;
 
-use esp_hal::gpio::{Input, InputConfig, Pin};
-
-use esp_println::logger::{init_logger_from_env};
+use esp_println::logger::init_logger_from_env;
 use log::{info, trace};
 
 #[panic_handler]
@@ -53,7 +53,6 @@ fn main() -> ! {
     let sclk = peripherals.GPIO19;
     let mosi = peripherals.GPIO18;
 
-
     let spi = Spi::new(
         peripherals.SPI2,
         Config::default()
@@ -66,12 +65,13 @@ fn main() -> ! {
 
     let cs = Output::new(peripherals.GPIO21, Level::High, OutputConfig::default());
     let dc = Output::new(peripherals.GPIO22, Level::Low, OutputConfig::default());
-    let rst =  Output::new(peripherals.GPIO23, Level::High, OutputConfig::default());
+    let rst = Output::new(peripherals.GPIO23, Level::High, OutputConfig::default());
 
     let busy = Input::new(peripherals.GPIO16, InputConfig::default());
 
-    let display_spi = ExclusiveDevice::new(spi, cs, Delay::new()).expect("failed to create display SPI device");
-    
+    let display_spi =
+        ExclusiveDevice::new(spi, cs, Delay::new()).expect("failed to create display SPI device");
+
     let led_number = peripherals.GPIO15.number();
     let mut led = Output::new(peripherals.GPIO15, Level::Low, OutputConfig::default());
 
@@ -79,10 +79,10 @@ fn main() -> ! {
     info!("Interval {BLINK_INTERVAL_MS} ms, PIN: {led_number}");
     loop {
         led.toggle();
-        
-        let level =match led.output_level(){
+
+        let level = match led.output_level() {
             Level::High => "off",
-            Level::Low => "on"
+            Level::Low => "on",
         };
         trace!("Level: {level}");
         delay.delay_millis(BLINK_INTERVAL_MS);
