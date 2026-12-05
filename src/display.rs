@@ -1,4 +1,4 @@
-mod commands;
+pub mod commands;
 
 use core::convert::Infallible;
 
@@ -160,6 +160,15 @@ impl Display {
             self.send_data(&row)?;
         }
         self.turn_on_display()?;
+        Ok(())
+    }
+
+    pub fn sleep(&mut self) -> Result<(), DisplayError>{
+        self.send_command(commands::DEEP_SLEEP)?;
+        self.send_data(&[commands::DEEP_SLEEP_1])?;
+
+        self.delay.delay_millis(commands::SLEEP_DELAY);
+
         Ok(())
     }
 

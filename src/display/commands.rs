@@ -4,6 +4,8 @@ pub const RESET_PULSE_MS: u32 = 2;
 pub const BUSY_POLL_INTERVAL_MS: u32 = 10;
 pub const BUSY_TIMEOUT_MS: u32 = 30000;
 
+pub const SLEEP_DELAY: u32 = 200;
+
 pub const WIDTH: u16 = 400;
 pub const HEIGHT: u16 = 300;
 
@@ -29,4 +31,8 @@ pub const DATA_ENTRY_MODE: u8 = 0x11;
 pub const WRITE_RAM_BW: u8 = 0x24;
 pub const DISPLAY_UPDATE_SEQUENCE: u8 = 0x22;
 pub const MASTER_ACTIVATION: u8 = 0x20;
+
+//Sleep
 pub const DEEP_SLEEP: u8 = 0x10;
+pub const DEEP_SLEEP_1: u8 = 0x01;
+
